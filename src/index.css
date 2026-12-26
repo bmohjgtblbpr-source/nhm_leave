@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f4f7fb;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe-area bottom padding for notched mobile devices */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* =====================================================================
+   OFFICIAL A4 DOCUMENT STYLES (STRICT 794px x 1123px = 210mm x 297mm)
+   ===================================================================== */
+.doc-page {
+  width: 794px;
+  height: 1123px;
+  min-width: 794px;
+  max-width: 794px;
+  background: #ffffff;
+  color: #000000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 13px;
+  line-height: 1.38;
+  padding: 36px 46px 34px 46px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: left;
+}
+
+.doc-annexure-top-right {
+  text-align: right;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: underline;
+  margin-bottom: 2px;
+}
+
+.doc-header-grid {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.doc-logo-box {
+  width: 108px;
+  flex-shrink: 0;
+}
+
+.doc-title-box {
+  flex: 1;
+  text-align: center;
+  padding-right: 108px;
+}
+
+.doc-main-title {
+  font-size: 14.5px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.doc-field-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 6px;
+}
+
+.doc-field-table td {
+  padding: 3.5px 3px;
+  vertical-align: top;
+}
+
+.doc-label {
+  width: 47%;
+}
+
+.doc-colon {
+  width: 3%;
+  text-align: center;
+  font-weight: bold;
+}
+
+.doc-value {
+  width: 50%;
+  border-bottom: 1px dotted #333333;
+  font-weight: bold;
+  word-break: break-word;
+}
+
+.doc-sub-indent {
+  padding-left: 18px !important;
+}
+
+.doc-availed-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  margin: 6px 0 10px 0;
+}
+
+.doc-availed-box {
+  border: 1px solid #000000;
+  padding: 7px 10px 6px 10px;
+  font-size: 12.5px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.doc-availed-val {
+  display: inline-block;
+  min-width: 46px;
+  text-align: center;
+  border-bottom: 1px solid #000000;
+  font-weight: bold;
+  margin: 0 4px;
+  padding: 0 4px 5px 4px;
+  line-height: 1;
+  vertical-align: 2px;
+}
+
+.doc-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 10px 0;
+  font-size: 12px;
+}
+
+.doc-data-table th,
+.doc-data-table td {
+  border: 1px solid #000000;
+  padding: 5px 6px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.doc-data-table th {
+  font-weight: bold;
+  background-color: #f8f9fa;
+}
+
+.doc-data-table td.left-cell {
+  text-align: left;
+}
+
+.doc-sig-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 32px;
+  margin-bottom: 10px;
+}
+
+.doc-sig-right {
+  text-align: center;
+  min-width: 215px;
+}
+
+.doc-sig-line {
+  border-top: 1px solid #000000;
+  padding-top: 3px;
+  font-weight: bold;
+  font-size: 12.5px;
+}
+
+.doc-fill-inline {
+  font-weight: bold;
+  text-decoration: underline;
+  padding: 0 3px;
+}
+
+#pdfOffscreenHost {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 794px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-root {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+  }
+
+  .a4-scale-outer {
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+  }
+
+  .a4-scale-inner {
+    transform: none !important;
+    width: auto !important;
+  }
+
+  .doc-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .doc-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

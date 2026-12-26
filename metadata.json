@@ -1,0 +1,6 @@
+{
+  "name": "NHM WB Leave Portal",
+  "description": "Responsive mobile and desktop Leave Application Portal (Annexure-I) for National Health Mission, West Bengal with leave balance tracking and strict 2-page A4 PDF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
